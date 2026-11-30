@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import ca.gc.aafc.collection.api.CollectionModuleBaseIT;
 import ca.gc.aafc.collection.api.config.CollectionVocabularyConfiguration;
+import ca.gc.aafc.collection.api.entities.CollectionControlledVocabulary;
 import ca.gc.aafc.collection.api.entities.CollectionControlledVocabularyItem;
 import ca.gc.aafc.collection.api.entities.Determination;
 import ca.gc.aafc.collection.api.entities.Organism;
@@ -13,6 +14,7 @@ import ca.gc.aafc.collection.api.testsupport.factories.OrganismEntityFactory;
 import ca.gc.aafc.dina.vocabulary.TypedVocabularyElement;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -54,6 +56,34 @@ public class OrganismServiceIT extends CollectionModuleBaseIT {
     Map<String, String> a = organismService.extractClassification(determination);
 
     assertTrue(a.containsKey("family"));
+  }
+
+  @Test
+  void organismDetermination_extractClassification_newRankItemPickedUpAfterCreate() {
+    Determination determination = DeterminationFactory.newDetermination()
+      .scientificNameDetails(Determination.ScientificNameSourceDetails.builder()
+        .sourceUrl(URI.create("https://www.google.com").toString())
+        .recordedOn(LocalDate.now().minusDays(1))
+        .classificationPath("a|b")
+        .classificationRanks("family|tribe")
+        .build())
+      .build();
+
+    // populate the cache
+    assertFalse(organismService.extractClassification(determination).containsKey("tribe"));
+
+    CollectionControlledVocabularyItem rank = CollectionControlledVocabularyItemFactory
+      .newCollectionManagedAttribute()
+      .name("tribe")
+      .position(100)
+      .dinaComponent(null)
+      .acceptedValues(null)
+      .controlledVocabulary(collectionControlledVocabularyService.getReferenceByNaturalId(
+        CollectionControlledVocabulary.class, CollectionVocabularyConfiguration.TAXONOMIC_RANK_VOCAB_UUID))
+      .build();
+    collectionControlledVocabularyItemService.create(rank);
+
+    assertTrue(organismService.extractClassification(determination).containsKey("tribe"));
   }
 
   @Test

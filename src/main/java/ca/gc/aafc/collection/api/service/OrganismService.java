@@ -7,7 +7,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.SmartValidator;
 
-import ca.gc.aafc.collection.api.config.CollectionVocabularyConfiguration;
 import ca.gc.aafc.collection.api.entities.Determination;
 import ca.gc.aafc.collection.api.entities.Organism;
 import ca.gc.aafc.collection.api.validation.CollectionManagedAttributeValueValidatorDetermination;
@@ -20,7 +19,6 @@ import ca.gc.aafc.dina.util.UUIDHelper;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
 import lombok.extern.log4j.Log4j2;
 
 @Log4j2
@@ -33,24 +31,19 @@ public class OrganismService extends DefaultDinaService<Organism> {
   private final CollectionManagedAttributeValueValidatorDetermination
     managedAttributeValueValidatorDetermination;
 
-  private final Set<String> knownTaxonomicRanks;
+  private final TaxonomicRankProvider taxonomicRankProvider;
 
   public OrganismService(BaseDAO baseDAO,
                          SmartValidator sv,
                          OrganismValidator organismValidator,
                          CollectionManagedAttributeValueValidatorOrganism managedAttributeValueValidatorOrganism,
                          CollectionManagedAttributeValueValidatorDetermination managedAttributeValueValidatorDetermination,
-                         CollectionVocabularyConfiguration collectionVocabularyConfiguration) {
+                         TaxonomicRankProvider taxonomicRankProvider) {
     super(baseDAO, sv);
     this.organismValidator = organismValidator;
     this.managedAttributeValueValidatorOrganism = managedAttributeValueValidatorOrganism;
     this.managedAttributeValueValidatorDetermination = managedAttributeValueValidatorDetermination;
-
-    knownTaxonomicRanks = collectionVocabularyConfiguration
-      .getVocabularyByKey(CollectionVocabularyConfiguration.TAXONOMIC_RANK_KEY)
-      .stream()
-      .map(e -> e.getName().toLowerCase())
-      .collect(Collectors.toSet());
+    this.taxonomicRankProvider = taxonomicRankProvider;
   }
 
   @Override
@@ -91,7 +84,7 @@ public class OrganismService extends DefaultDinaService<Organism> {
 
   /**
    * From the provided determination extract the classification by matching
-   * the known ranks from {@link CollectionVocabularyConfiguration} and the classification
+   * the known ranks from {@link TaxonomicRankProvider} and the classification
    * path and ranks from {@link Determination.ScientificNameSourceDetails}.
    * @param primaryDetermination
    * @return
@@ -112,6 +105,7 @@ public class OrganismService extends DefaultDinaService<Organism> {
         String[] classificationRanks = StringUtils.split(ranks, "|");
 
         if (classificationNames.length == classificationRanks.length) {
+          Set<String> knownTaxonomicRanks = taxonomicRankProvider.getKnownTaxonomicRanks();
           for (int i = 0; i < classificationNames.length; i++) {
             if (knownTaxonomicRanks.contains(classificationRanks[i])) {
               classification.put(classificationRanks[i], classificationNames[i]);

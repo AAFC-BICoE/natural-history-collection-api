@@ -25,7 +25,6 @@ import ca.gc.aafc.dina.vocabulary.VocabularyConfiguration;
 @PropertySource(value = "classpath:vocabulary/materialSampleType.yml", factory = YamlPropertyLoaderFactory.class)
 @PropertySource(value = "classpath:vocabulary/unitsOfMeasurement.yml", factory = YamlPropertyLoaderFactory.class)
 @PropertySource(value = "classpath:vocabulary/protocolVocabulary.yml", factory = YamlPropertyLoaderFactory.class)
-@PropertySource(value = "classpath:vocabulary/taxonomicRank.yml", factory = YamlPropertyLoaderFactory.class)
 @PropertySource(value = "classpath:vocabulary/projectRole.yml", factory = YamlPropertyLoaderFactory.class)
 @ConfigurationProperties
 @Validated
@@ -34,13 +33,13 @@ public class CollectionVocabularyConfiguration
 
   public static final String PROTOCOL_DATA_VOCAB_KEY = "protocolData";
   public static final String PROTOCOL_TYPE_VOCAB_KEY = "protocolType";
-  public static final String TAXONOMIC_RANK_KEY = "taxonomicRank";
   public static final String PROJECT_ROLE_VOCAB_KEY = "projectRole";
 
   // Constant, by Liquibase migration
   public static final UUID MANAGED_ATTRIBUTE_VOCAB_UUID = UUID.fromString("01998155-a6f0-7c2f-9fcc-994d74222f9c");
   public static final UUID IDENTIFIER_TYPE_VOCAB_UUID = UUID.fromString("019c961e-4c0d-7398-b4ae-73687826b3b5");
   public static final UUID ASSOCIATION_TYPE_VOCAB_UUID = UUID.fromString("019cbf7f-b804-7aa5-b04d-b1deed0e7256");
+  public static final UUID TAXONOMIC_RANK_VOCAB_UUID = UUID.fromString("7758af6b-3c8f-4bf1-9bba-a60dc3d07ced");
 
   public enum DinaComponent {
     COLLECTING_EVENT,
