@@ -23,6 +23,10 @@ public class TaxonomicRankProvider {
 
   public static final String CACHE_NAME = "taxonomic_rank_cache";
 
+  private static final String RANK_KEYS_QUERY = "select i.key from "
+    + CollectionControlledVocabularyItem.class.getName()
+    + " i where i.controlledVocabulary.uuid = :vocabUuid";
+
   private final BaseDAO baseDAO;
 
   public TaxonomicRankProvider(@NonNull BaseDAO baseDAO) {
@@ -31,12 +35,7 @@ public class TaxonomicRankProvider {
 
   @Cacheable(CACHE_NAME)
   public Set<String> getKnownTaxonomicRanks() {
-    String jpql = """
-        select i.key from %s i
-        where i.controlledVocabulary.uuid = :vocabUuid
-        """.formatted(CollectionControlledVocabularyItem.class.getName());
-
-    return new HashSet<>(baseDAO.findAllByQuery(String.class, jpql,
+    return new HashSet<>(baseDAO.findAllByQuery(String.class, RANK_KEYS_QUERY,
       List.of(Pair.of("vocabUuid", TAXONOMIC_RANK_VOCAB_UUID))));
   }
 }
