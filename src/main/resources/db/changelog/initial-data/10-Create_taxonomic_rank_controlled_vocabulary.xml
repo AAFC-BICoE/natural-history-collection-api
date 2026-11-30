@@ -1,0 +1,146 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no" ?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://local.xsd/dbchangelog-4.4.xsd"
+                   objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+
+    <changeSet id="10-Create_taxonomic_rank_controlled_vocabulary" context="initial-data" author="cgendreau">
+        <insert tableName="controlled_vocabulary">
+            <column name="uuid" value="7758af6b-3c8f-4bf1-9bba-a60dc3d07ced"/>
+            <column name="name" value="Taxonomic Rank"/>
+            <column name="key" value="taxonomic_rank"/>
+            <column name="type" value="SYSTEM"/>
+            <column name="vocab_class" value="QUALIFIED_VALUE"/>
+            <column name="version" value="1"/>
+            <column name="ordered" valueBoolean="true"/>
+            <column name="multilingual_title" value='{"titles":[{"lang":"en","title":"Taxonomic Rank"},{"lang":"fr","title":"Rang taxonomique"}]}'/>
+            <column name="created_by" value="system"/>
+        </insert>
+
+        <insert tableName="controlled_vocabulary_item">
+            <column name="uuid" value="3640e652-a6f9-42dd-8705-43da7657e63a"/>
+            <column name="controlled_vocabulary_id" valueComputed="(SELECT id FROM controlled_vocabulary WHERE uuid='7758af6b-3c8f-4bf1-9bba-a60dc3d07ced')"/>
+            <column name="name" value="kingdom"/>
+            <column name="key" value="kingdom"/>
+            <column name="term" value="http://rs.gbif.org/vocabulary/gbif/rank/kingdom"/>
+            <column name="_group" value="system"/>
+            <column name="vocabulary_element_type" value="STRING"/>
+            <column name="system_defined" valueBoolean="true"/>
+            <column name="item_position" valueNumeric="1"/>
+            <column name="multilingual_title" value='{"titles":[{"lang":"en","title":"kingdom"},{"lang":"fr","title":"règne"}]}'/>
+            <column name="created_by" value="system"/>
+        </insert>
+
+        <insert tableName="controlled_vocabulary_item">
+            <column name="uuid" value="bdc9c0c6-9f86-408c-9b9d-1af97789d843"/>
+            <column name="controlled_vocabulary_id" valueComputed="(SELECT id FROM controlled_vocabulary WHERE uuid='7758af6b-3c8f-4bf1-9bba-a60dc3d07ced')"/>
+            <column name="name" value="phylum"/>
+            <column name="key" value="phylum"/>
+            <column name="term" value="http://rs.gbif.org/vocabulary/gbif/rank/phylum"/>
+            <column name="_group" value="system"/>
+            <column name="vocabulary_element_type" value="STRING"/>
+            <column name="system_defined" valueBoolean="true"/>
+            <column name="item_position" valueNumeric="2"/>
+            <column name="multilingual_title" value='{"titles":[{"lang":"en","title":"phylum"},{"lang":"fr","title":"phylum"}]}'/>
+            <column name="created_by" value="system"/>
+        </insert>
+
+        <insert tableName="controlled_vocabulary_item">
+            <column name="uuid" value="71e2827c-ed6b-4b63-82e2-016f1b56ce7f"/>
+            <column name="controlled_vocabulary_id" valueComputed="(SELECT id FROM controlled_vocabulary WHERE uuid='7758af6b-3c8f-4bf1-9bba-a60dc3d07ced')"/>
+            <column name="name" value="class"/>
+            <column name="key" value="class"/>
+            <column name="term" value="http://rs.gbif.org/vocabulary/gbif/rank/class"/>
+            <column name="_group" value="system"/>
+            <column name="vocabulary_element_type" value="STRING"/>
+            <column name="system_defined" valueBoolean="true"/>
+            <column name="item_position" valueNumeric="3"/>
+            <column name="multilingual_title" value='{"titles":[{"lang":"en","title":"class"},{"lang":"fr","title":"classe"}]}'/>
+            <column name="created_by" value="system"/>
+        </insert>
+
+        <insert tableName="controlled_vocabulary_item">
+            <column name="uuid" value="d9d41696-8516-4c47-8c3b-00511d87e172"/>
+            <column name="controlled_vocabulary_id" valueComputed="(SELECT id FROM controlled_vocabulary WHERE uuid='7758af6b-3c8f-4bf1-9bba-a60dc3d07ced')"/>
+            <column name="name" value="order"/>
+            <column name="key" value="order"/>
+            <column name="term" value="http://rs.gbif.org/vocabulary/gbif/rank/order"/>
+            <column name="_group" value="system"/>
+            <column name="vocabulary_element_type" value="STRING"/>
+            <column name="system_defined" valueBoolean="true"/>
+            <column name="item_position" valueNumeric="4"/>
+            <column name="multilingual_title" value='{"titles":[{"lang":"en","title":"order"},{"lang":"fr","title":"ordre"}]}'/>
+            <column name="created_by" value="system"/>
+        </insert>
+
+        <insert tableName="controlled_vocabulary_item">
+            <column name="uuid" value="b41bba69-e8c3-4271-83fa-28a03fddcd3d"/>
+            <column name="controlled_vocabulary_id" valueComputed="(SELECT id FROM controlled_vocabulary WHERE uuid='7758af6b-3c8f-4bf1-9bba-a60dc3d07ced')"/>
+            <column name="name" value="family"/>
+            <column name="key" value="family"/>
+            <column name="term" value="http://rs.gbif.org/vocabulary/gbif/rank/family"/>
+            <column name="_group" value="system"/>
+            <column name="vocabulary_element_type" value="STRING"/>
+            <column name="system_defined" valueBoolean="true"/>
+            <column name="item_position" valueNumeric="5"/>
+            <column name="multilingual_title" value='{"titles":[{"lang":"en","title":"family"},{"lang":"fr","title":"famille"}]}'/>
+            <column name="created_by" value="system"/>
+        </insert>
+
+        <insert tableName="controlled_vocabulary_item">
+            <column name="uuid" value="fbed4fa8-d56a-4504-9454-4c6977c4a237"/>
+            <column name="controlled_vocabulary_id" valueComputed="(SELECT id FROM controlled_vocabulary WHERE uuid='7758af6b-3c8f-4bf1-9bba-a60dc3d07ced')"/>
+            <column name="name" value="genus"/>
+            <column name="key" value="genus"/>
+            <column name="term" value="http://rs.gbif.org/vocabulary/gbif/rank/genus"/>
+            <column name="_group" value="system"/>
+            <column name="vocabulary_element_type" value="STRING"/>
+            <column name="system_defined" valueBoolean="true"/>
+            <column name="item_position" valueNumeric="6"/>
+            <column name="multilingual_title" value='{"titles":[{"lang":"en","title":"genus"},{"lang":"fr","title":"genre"}]}'/>
+            <column name="created_by" value="system"/>
+        </insert>
+
+        <insert tableName="controlled_vocabulary_item">
+            <column name="uuid" value="69e2895b-5b2a-4581-ab16-8029a6b959e4"/>
+            <column name="controlled_vocabulary_id" valueComputed="(SELECT id FROM controlled_vocabulary WHERE uuid='7758af6b-3c8f-4bf1-9bba-a60dc3d07ced')"/>
+            <column name="name" value="species"/>
+            <column name="key" value="species"/>
+            <column name="term" value="http://rs.gbif.org/vocabulary/gbif/rank/species"/>
+            <column name="_group" value="system"/>
+            <column name="vocabulary_element_type" value="STRING"/>
+            <column name="system_defined" valueBoolean="true"/>
+            <column name="item_position" valueNumeric="7"/>
+            <column name="multilingual_title" value='{"titles":[{"lang":"en","title":"species"},{"lang":"fr","title":"espèce"}]}'/>
+            <column name="created_by" value="system"/>
+        </insert>
+
+        <insert tableName="controlled_vocabulary_item">
+            <column name="uuid" value="0c77959e-d637-4be3-92f6-87009c2ed6b8"/>
+            <column name="controlled_vocabulary_id" valueComputed="(SELECT id FROM controlled_vocabulary WHERE uuid='7758af6b-3c8f-4bf1-9bba-a60dc3d07ced')"/>
+            <column name="name" value="subspecies"/>
+            <column name="key" value="subspecies"/>
+            <column name="term" value="http://rs.gbif.org/vocabulary/gbif/rank/subspecies"/>
+            <column name="_group" value="system"/>
+            <column name="vocabulary_element_type" value="STRING"/>
+            <column name="system_defined" valueBoolean="true"/>
+            <column name="item_position" valueNumeric="8"/>
+            <column name="multilingual_title" value='{"titles":[{"lang":"en","title":"subspecies"},{"lang":"fr","title":"sous-espèce"}]}'/>
+            <column name="created_by" value="system"/>
+        </insert>
+
+        <insert tableName="controlled_vocabulary_item">
+            <column name="uuid" value="eed26f07-da13-493c-b37b-9401d9392dc0"/>
+            <column name="controlled_vocabulary_id" valueComputed="(SELECT id FROM controlled_vocabulary WHERE uuid='7758af6b-3c8f-4bf1-9bba-a60dc3d07ced')"/>
+            <column name="name" value="variety"/>
+            <column name="key" value="variety"/>
+            <column name="term" value="http://rs.gbif.org/vocabulary/gbif/rank/variety"/>
+            <column name="_group" value="system"/>
+            <column name="vocabulary_element_type" value="STRING"/>
+            <column name="system_defined" valueBoolean="true"/>
+            <column name="item_position" valueNumeric="9"/>
+            <column name="multilingual_title" value='{"titles":[{"lang":"en","title":"variety"},{"lang":"fr","title":"variété"}]}'/>
+            <column name="created_by" value="system"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>
