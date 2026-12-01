@@ -1,6 +1,7 @@
 package ca.gc.aafc.collection.api.service;
 
 import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.SmartValidator;
 
@@ -25,6 +26,24 @@ public class CollectionControlledVocabularyItemService extends ControlledVocabul
                                                    ObjectProvider<ManagedAttributeValueValidatorV2<CollectionControlledVocabularyItem>> valueValidators) {
     super(baseDAO, smartValidator, CollectionControlledVocabularyItem.class, itemValidator);
     this.valueValidators = valueValidators;
+  }
+
+  @CacheEvict(value = TaxonomicRankProvider.CACHE_NAME, allEntries = true)
+  @Override
+  public CollectionControlledVocabularyItem create(CollectionControlledVocabularyItem entity) {
+    return super.create(entity);
+  }
+
+  @CacheEvict(value = TaxonomicRankProvider.CACHE_NAME, allEntries = true)
+  @Override
+  public CollectionControlledVocabularyItem update(CollectionControlledVocabularyItem entity) {
+    return super.update(entity);
+  }
+
+  @CacheEvict(value = TaxonomicRankProvider.CACHE_NAME, allEntries = true)
+  @Override
+  public void delete(CollectionControlledVocabularyItem entity) {
+    super.delete(entity);
   }
 
   @Override
