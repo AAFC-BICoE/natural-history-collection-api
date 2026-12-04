@@ -110,6 +110,13 @@ public class MaterialSampleDto implements DinaDto {
   private String[] tags;
 
   private String materialSampleState;
+
+  /**
+   * Darwin Core disposition describes the sample's current availability or use status;
+   * materialSampleState describes the sample's condition.
+   */
+  private String disposition;
+
   private String materialSampleRemarks;
   private LocalDate stateChangedOn;
   private String stateChangeRemarks;

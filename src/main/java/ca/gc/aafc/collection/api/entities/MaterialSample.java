@@ -145,6 +145,13 @@ public class MaterialSample extends AbstractMaterialSample {
   @Size(max = 50)
   private String materialSampleState;
 
+  /**
+   * Darwin Core disposition: the current availability or use status of the material sample.
+   * This is distinct from {@link #materialSampleState}, which describes the sample's condition.
+   */
+  @Size(max = 50)
+  private String disposition;
+
   private LocalDate stateChangedOn;
 
   @Size(max = 1000)
