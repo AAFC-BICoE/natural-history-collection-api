@@ -41,6 +41,7 @@ public class MaterialSampleMapperTest {
     // Set specific values instead of relying on the fixture
     dto.setMaterialSampleName("Sample A");
     dto.setMaterialSampleState("Preserved");
+    dto.setDisposition("In collection");
     dto.setMaterialSampleRemarks("Test remarks");
     dto.setPreparationDate(LocalDate.of(2023, 1, 15));
     dto.setDwcOtherCatalogNumbers(new String[]{"OTHER-1", "OTHER-2"});
@@ -59,6 +60,7 @@ public class MaterialSampleMapperTest {
 
     assertEquals(dto.getMaterialSampleName(), entity.getMaterialSampleName());
     assertEquals(dto.getMaterialSampleState(), entity.getMaterialSampleState());
+    assertEquals(dto.getDisposition(), entity.getDisposition());
     assertEquals(dto.getMaterialSampleRemarks(), entity.getMaterialSampleRemarks());
     assertEquals(dto.getPreparationDate(), entity.getPreparationDate());
     assertArrayEquals(dto.getDwcOtherCatalogNumbers(), entity.getDwcOtherCatalogNumbers());
@@ -80,6 +82,7 @@ public class MaterialSampleMapperTest {
     entity.setDwcCatalogNumber("CAT-1234");
     entity.setMaterialSampleName("Sample B");
     entity.setMaterialSampleState("Preserved");
+    entity.setDisposition("In collection");
     entity.setMaterialSampleRemarks("Test remarks 3");
     entity.setPreparationDate(LocalDate.of(2023, 1, 16));
     entity.setDwcOtherCatalogNumbers(new String[]{"OTHER-3", "OTHER-4"});
@@ -100,6 +103,7 @@ public class MaterialSampleMapperTest {
 
     assertEquals(entity.getMaterialSampleName(), dto.getMaterialSampleName());
     assertEquals(entity.getMaterialSampleState(), dto.getMaterialSampleState());
+    assertEquals(entity.getDisposition(), dto.getDisposition());
     assertEquals(entity.getMaterialSampleRemarks(), dto.getMaterialSampleRemarks());
     assertEquals(entity.getPreparationDate(), dto.getPreparationDate());
     assertArrayEquals(entity.getDwcOtherCatalogNumbers(), dto.getDwcOtherCatalogNumbers());
