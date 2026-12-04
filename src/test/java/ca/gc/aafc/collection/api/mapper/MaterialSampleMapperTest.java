@@ -41,7 +41,6 @@ public class MaterialSampleMapperTest {
     // Set specific values instead of relying on the fixture
     dto.setMaterialSampleName("Sample A");
     dto.setMaterialSampleState("Preserved");
-    dto.setDisposition("In collection");
     dto.setMaterialSampleRemarks("Test remarks");
     dto.setPreparationDate(LocalDate.of(2023, 1, 15));
     dto.setDwcOtherCatalogNumbers(new String[]{"OTHER-1", "OTHER-2"});
@@ -82,7 +81,7 @@ public class MaterialSampleMapperTest {
     entity.setDwcCatalogNumber("CAT-1234");
     entity.setMaterialSampleName("Sample B");
     entity.setMaterialSampleState("Preserved");
-    entity.setDisposition("In collection");
+    entity.setDisposition(MaterialSampleTestFixture.DISPOSITION);
     entity.setMaterialSampleRemarks("Test remarks 3");
     entity.setPreparationDate(LocalDate.of(2023, 1, 16));
     entity.setDwcOtherCatalogNumbers(new String[]{"OTHER-3", "OTHER-4"});
@@ -96,7 +95,7 @@ public class MaterialSampleMapperTest {
     Set<String> attributesName =
       new HashSet<>(JsonAPITestHelper.toAttributeMap(MaterialSampleTestFixture.newMaterialSample())
         .keySet());
-    //explicitly add it since it's not an attribute
+    // Explicitly add attachment since it is not an attribute.
     attributesName.add("attachment");
 
     MaterialSampleDto dto = MAPPER.toDto(entity, attributesName, null);
