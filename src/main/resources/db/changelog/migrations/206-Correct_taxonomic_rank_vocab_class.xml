@@ -1,0 +1,22 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no" ?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://local.xsd/dbchangelog-4.4.xsd"
+                   objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+
+    <changeSet id="206-Correct_taxonomic_rank_vocab_class" context="schema-change,initial-data" author="cgendreau">
+        <!-- Fixes an issue introduced by the initial-data script 10-Create_taxonomic_rank_controlled_vocabulary:
+             the taxonomic_rank vocabulary was created as QUALIFIED_VALUE but should be CONTROLLED_TERM -->
+        <!-- Skipped (not marked as run) when the vocabulary is not seeded yet, so it can run once initial-data is applied -->
+        <preConditions onFail="CONTINUE">
+            <sqlCheck expectedResult="1">
+                SELECT COUNT(*) FROM controlled_vocabulary WHERE key = 'taxonomic_rank'
+            </sqlCheck>
+        </preConditions>
+
+        <update tableName="controlled_vocabulary">
+            <column name="vocab_class" value="CONTROLLED_TERM"/>
+            <where>key = 'taxonomic_rank' AND vocab_class = 'QUALIFIED_VALUE'</where>
+        </update>
+    </changeSet>
+</databaseChangeLog>
