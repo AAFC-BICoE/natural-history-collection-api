@@ -1,0 +1,37 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no" ?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://local.xsd/dbchangelog-4.4.xsd"
+                   objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+
+    <!-- Fixes an issue introduced by the initial-data scripts 5-Create_projectRole_controlled_vocabulary and
+         7-Create_type_status_controlled_vocabulary: the vocabularies were created as QUALIFIED_VALUE but
+         the selected item is the data itself, so they should be CONTROLLED_TERM.
+         The preconditions skip (without marking as run) the changesets when the vocabulary is not seeded yet,
+         so they can run once initial-data is applied. -->
+    <changeSet id="206-Correct_project_role_vocab_class" context="schema-change,initial-data" author="cgendreau">
+        <preConditions onFail="CONTINUE">
+            <sqlCheck expectedResult="1">
+                SELECT COUNT(*) FROM controlled_vocabulary WHERE key = 'project_role'
+            </sqlCheck>
+        </preConditions>
+
+        <update tableName="controlled_vocabulary">
+            <column name="vocab_class" value="CONTROLLED_TERM"/>
+            <where>key = 'project_role' AND vocab_class = 'QUALIFIED_VALUE'</where>
+        </update>
+    </changeSet>
+
+    <changeSet id="206-Correct_type_status_vocab_class" context="schema-change,initial-data" author="cgendreau">
+        <preConditions onFail="CONTINUE">
+            <sqlCheck expectedResult="1">
+                SELECT COUNT(*) FROM controlled_vocabulary WHERE key = 'type_status'
+            </sqlCheck>
+        </preConditions>
+
+        <update tableName="controlled_vocabulary">
+            <column name="vocab_class" value="CONTROLLED_TERM"/>
+            <where>key = 'type_status' AND vocab_class = 'QUALIFIED_VALUE'</where>
+        </update>
+    </changeSet>
+</databaseChangeLog>

@@ -218,4 +218,5 @@
   <include file="db/changelog/migrations/204-Add_position_support_to_controlled_vocabulary_items.xml"/>
   <include file="db/changelog/initial-data/10-Create_taxonomic_rank_controlled_vocabulary.xml"/>
   <include file="db/changelog/migrations/205-Add_disposition_to_material_sample.xml"/>
+  <include file="db/changelog/migrations/206-Correct_vocab_class_project_role_and_type_status.xml"/>
 </databaseChangeLog>
