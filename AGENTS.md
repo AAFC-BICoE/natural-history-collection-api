@@ -27,3 +27,6 @@ This file is used for AI tools to better understand our project and development 
 - Liquibase changeset IDs should follow the repository's existing naming convention.
 - When seeding a controlled vocabulary, choose `vocab_class` using the DINA developer guide (`dina-documentation/asciidoc/developer-guide/controlled_vocabulary.adoc`): `CONTROLLED_TERM` if the item alone is the data, `QUALIFIED_VALUE` if it is the key for a separate stored value.
 - Treat existing Liquibase migration files and changesets as immutable; do not alter them unless the user explicitly asks. Append new migration include entries to the master changelog as needed, but never change or remove its existing content.
+- Add new controlled-vocabulary seed data in a new, next-numbered XML file under `src/main/resources/db/changelog/initial-data/`, not under `migrations/`. Use the same identifier for the file and changeset, following neighboring initial-data naming conventions, and append its include to `db.changelog-master.xml`; do not modify an existing seed file or changeset.
+- Before adding `system_defined="true"` to a new controlled-vocabulary item, ask the user for confirmation.
+- Before adding French multilingual titles or descriptions for a new controlled-vocabulary item, ask the user for confirmation.
