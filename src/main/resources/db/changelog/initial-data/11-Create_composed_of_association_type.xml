@@ -10,6 +10,7 @@
             <column name="controlled_vocabulary_id" valueComputed="(SELECT id FROM controlled_vocabulary WHERE uuid='019cbf7f-b804-7aa5-b04d-b1deed0e7256')"/>
             <column name="name" value="Composed of"/>
             <column name="key" value="composed_of"/>
+            <column name="vocabulary_element_type" value="STRING"/>
             <column name="_group" value="system"/>
             <column name="system_defined" valueBoolean="true"/>
             <column name="multilingual_title" value='{"titles":[{"lang":"en","title":"Composed of"},{"lang":"fr","title":"Composé de"}]}'/>
