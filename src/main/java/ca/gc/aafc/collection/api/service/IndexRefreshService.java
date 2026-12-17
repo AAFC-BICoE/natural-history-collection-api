@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import ca.gc.aafc.collection.api.dto.CollectingEventDto;
 import ca.gc.aafc.collection.api.dto.MaterialSampleDto;
 import ca.gc.aafc.collection.api.dto.ProjectDto;
+import ca.gc.aafc.collection.api.dto.SiteDto;
 import ca.gc.aafc.collection.api.dto.StorageUnitDto;
 import ca.gc.aafc.collection.api.dto.TransactionDto;
 import ca.gc.aafc.dina.jpa.BaseDAO;
@@ -30,6 +31,7 @@ public class IndexRefreshService {
   private static final String COLLECTING_EVENT_HQL = "SELECT uuid FROM CollectingEvent t ORDER BY id";
   private static final String PROJECT_HQL = "SELECT uuid FROM Project t ORDER BY id";
   private static final String TRANSACTION_HQL = "SELECT uuid FROM Transaction ORDER BY id";
+  private static final String SITE_HQL = "SELECT uuid FROM Site t ORDER BY id";
 
   private final DocumentOperationNotificationMessageProducer searchRabbitMQMessageProducer;
   private final Map<String, String> supportedDocumentTypes;
@@ -46,7 +48,8 @@ public class IndexRefreshService {
       StorageUnitDto.TYPENAME, STORAGE_SQL,
       CollectingEventDto.TYPENAME, COLLECTING_EVENT_HQL,
       ProjectDto.TYPENAME, PROJECT_HQL,
-      TransactionDto.TYPENAME, TRANSACTION_HQL
+      TransactionDto.TYPENAME, TRANSACTION_HQL,
+      SiteDto.TYPENAME, SITE_HQL
     );
   }
 
