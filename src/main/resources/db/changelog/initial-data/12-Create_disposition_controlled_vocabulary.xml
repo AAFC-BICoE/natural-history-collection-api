@@ -1,0 +1,103 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no" ?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://local.xsd/dbchangelog-4.4.xsd"
+                   objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+
+    <changeSet id="12-Create_disposition_controlled_vocabulary" context="initial-data" author="cgendreau">
+        <insert tableName="controlled_vocabulary">
+            <column name="uuid" value="7956b8c6-8c25-4d35-913d-9225298d4905"/>
+            <column name="name" value="Disposition"/>
+            <column name="key" value="disposition"/>
+            <column name="type" value="SYSTEM"/>
+            <column name="vocab_class" value="CONTROLLED_TERM"/>
+            <column name="version" value="1"/>
+            <column name="multilingual_title" value='{"titles":[{"lang":"en","title":"Disposition"},{"lang":"fr","title":"Disposition"}]}'/>
+            <column name="multilingual_description" value='{
+                "descriptions": [
+                {
+                "lang": "en",
+                "desc": "Disposition describes the current availability or use status of the material sample. It is distinct from Material Sample State, which describes the condition of the sample."
+                },
+                {
+                "lang": "fr",
+                "desc": "La disposition décrit la disponibilité ou le statut d&apos;utilisation actuel de l&apos;échantillon de matériel. Elle se distingue de l&apos;état de l&apos;échantillon, qui décrit sa condition."
+                }
+                ]
+                }'/>
+            <column name="created_by" value="system"/>
+        </insert>
+
+        <insert tableName="controlled_vocabulary_item">
+            <column name="uuid" value="6e7a5648-338e-40d9-86e1-d39ef88b7ed4"/>
+            <column name="controlled_vocabulary_id" valueComputed="(SELECT id FROM controlled_vocabulary WHERE uuid='7956b8c6-8c25-4d35-913d-9225298d4905')"/>
+            <column name="name" value="Deaccessioned"/>
+            <column name="key" value="deaccessioned"/>
+            <column name="vocabulary_element_type" value="STRING"/>
+            <column name="_group" value="system"/>
+            <column name="system_defined" valueBoolean="false"/>
+            <column name="multilingual_title" value='{"titles":[{"lang":"en","title":"Deaccessioned"},{"lang":"fr","title":"Retiré de la collection"}]}'/>
+            <column name="created_by" value="system"/>
+        </insert>
+
+        <insert tableName="controlled_vocabulary_item">
+            <column name="uuid" value="6f76acb3-e326-4efd-b78b-d56072aa7651"/>
+            <column name="controlled_vocabulary_id" valueComputed="(SELECT id FROM controlled_vocabulary WHERE uuid='7956b8c6-8c25-4d35-913d-9225298d4905')"/>
+            <column name="name" value="In collection"/>
+            <column name="key" value="in_collection"/>
+            <column name="vocabulary_element_type" value="STRING"/>
+            <column name="_group" value="system"/>
+            <column name="system_defined" valueBoolean="false"/>
+            <column name="multilingual_title" value='{"titles":[{"lang":"en","title":"In collection"},{"lang":"fr","title":"Dans la collection"}]}'/>
+            <column name="created_by" value="system"/>
+        </insert>
+
+        <insert tableName="controlled_vocabulary_item">
+            <column name="uuid" value="e698d0ad-0d83-44cb-911b-8578b23a0ab0"/>
+            <column name="controlled_vocabulary_id" valueComputed="(SELECT id FROM controlled_vocabulary WHERE uuid='7956b8c6-8c25-4d35-913d-9225298d4905')"/>
+            <column name="name" value="Missing"/>
+            <column name="key" value="missing"/>
+            <column name="vocabulary_element_type" value="STRING"/>
+            <column name="_group" value="system"/>
+            <column name="system_defined" valueBoolean="false"/>
+            <column name="multilingual_title" value='{"titles":[{"lang":"en","title":"Missing"},{"lang":"fr","title":"Manquant"}]}'/>
+            <column name="created_by" value="system"/>
+        </insert>
+
+        <insert tableName="controlled_vocabulary_item">
+            <column name="uuid" value="20f43632-14e4-49d8-acc8-d5f93a5e15d5"/>
+            <column name="controlled_vocabulary_id" valueComputed="(SELECT id FROM controlled_vocabulary WHERE uuid='7956b8c6-8c25-4d35-913d-9225298d4905')"/>
+            <column name="name" value="On loan"/>
+            <column name="key" value="on_loan"/>
+            <column name="vocabulary_element_type" value="STRING"/>
+            <column name="_group" value="system"/>
+            <column name="system_defined" valueBoolean="false"/>
+            <column name="multilingual_title" value='{"titles":[{"lang":"en","title":"On loan"},{"lang":"fr","title":"En prêt"}]}'/>
+            <column name="created_by" value="system"/>
+        </insert>
+
+        <insert tableName="controlled_vocabulary_item">
+            <column name="uuid" value="221f237c-4ee8-40b5-a1e8-3bd6ebb4d0f9"/>
+            <column name="controlled_vocabulary_id" valueComputed="(SELECT id FROM controlled_vocabulary WHERE uuid='7956b8c6-8c25-4d35-913d-9225298d4905')"/>
+            <column name="name" value="Used up"/>
+            <column name="key" value="used_up"/>
+            <column name="vocabulary_element_type" value="STRING"/>
+            <column name="_group" value="system"/>
+            <column name="system_defined" valueBoolean="false"/>
+            <column name="multilingual_title" value='{"titles":[{"lang":"en","title":"Used up"},{"lang":"fr","title":"Épuisé"}]}'/>
+            <column name="created_by" value="system"/>
+        </insert>
+
+        <insert tableName="controlled_vocabulary_item">
+            <column name="uuid" value="14c9b897-4226-4b49-9ba1-2574a50a40bc"/>
+            <column name="controlled_vocabulary_id" valueComputed="(SELECT id FROM controlled_vocabulary WHERE uuid='7956b8c6-8c25-4d35-913d-9225298d4905')"/>
+            <column name="name" value="Destroyed"/>
+            <column name="key" value="destroyed"/>
+            <column name="vocabulary_element_type" value="STRING"/>
+            <column name="_group" value="system"/>
+            <column name="system_defined" valueBoolean="false"/>
+            <column name="multilingual_title" value='{"titles":[{"lang":"en","title":"Destroyed"},{"lang":"fr","title":"Détruit"}]}'/>
+            <column name="created_by" value="system"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

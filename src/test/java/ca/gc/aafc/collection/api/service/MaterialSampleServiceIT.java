@@ -277,6 +277,24 @@ public class MaterialSampleServiceIT extends CollectionModuleBaseIT {
   }
 
   @Test
+  void validate_WhenDispositionIsInVocabulary() {
+    MaterialSample materialSample = MaterialSampleFactory.newMaterialSample()
+      .disposition("in_collection")
+      .build();
+
+    assertDoesNotThrow(() -> materialSampleService.update(materialSample));
+  }
+
+  @Test
+  void validate_WhenDispositionIsNotInVocabulary() {
+    MaterialSample materialSample = MaterialSampleFactory.newMaterialSample()
+      .disposition("not_a_disposition")
+      .build();
+
+    assertThrows(ValidationException.class, () -> materialSampleService.update(materialSample));
+  }
+
+  @Test
   void validate_WhenInvalidIntegerTypeExceptionThrown() {
     CollectionControlledVocabularyItem testManagedAttribute =
       CollectionControlledVocabularyItemFactory

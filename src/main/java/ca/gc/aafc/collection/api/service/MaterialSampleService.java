@@ -7,6 +7,7 @@ import org.springframework.validation.SmartValidator;
 
 import tools.jackson.core.JacksonException;
 
+import ca.gc.aafc.collection.api.config.CollectionVocabularyConfiguration;
 import ca.gc.aafc.collection.api.dao.CollectionHierarchicalDataDAO;
 import ca.gc.aafc.collection.api.dto.MaterialSampleDto;
 import ca.gc.aafc.collection.api.entities.Determination;
@@ -16,6 +17,7 @@ import ca.gc.aafc.collection.api.entities.ImmutableMaterialSample;
 import ca.gc.aafc.collection.api.entities.MaterialSample;
 import ca.gc.aafc.collection.api.entities.Organism;
 import ca.gc.aafc.collection.api.util.ScientificNameUtils;
+import ca.gc.aafc.collection.api.validation.CollectionControlledTermValueValidator;
 import ca.gc.aafc.collection.api.validation.CollectionManagedAttributeValueValidatorMaterialSample;
 import ca.gc.aafc.collection.api.validation.CollectionManagedAttributeValueValidatorPreparation;
 import ca.gc.aafc.collection.api.validation.MaterialSampleExtensionValueValidator;
@@ -52,6 +54,7 @@ public class MaterialSampleService extends MessageProducingService<MaterialSampl
   private final OrganismService organismService;
 
   private final MaterialSampleIdentifierTypeValueValidator identifierTypeValueValidator;
+  private final CollectionControlledTermValueValidator controlledTermValueValidator;
   private final MaterialSampleExtensionValueValidator materialSampleExtensionValueValidator;
   private final RestrictionExtensionValueValidator restrictionExtensionValueValidator;
 
@@ -64,6 +67,7 @@ public class MaterialSampleService extends MessageProducingService<MaterialSampl
     @NonNull CollectionHierarchicalDataDAO hierarchicalDataService,
     @NonNull MaterialSampleExtensionValueValidator materialSampleExtensionValueValidator,
     @NonNull RestrictionExtensionValueValidator restrictionExtensionValueValidator,
+    @NonNull CollectionControlledTermValueValidator controlledTermValueValidator,
     MaterialSampleIdentifierTypeValueValidator identifierTypeValueValidator,
     OrganismService organismService,
     DinaEventPublisher<EntityChanged> eventPublisher
@@ -78,6 +82,7 @@ public class MaterialSampleService extends MessageProducingService<MaterialSampl
 
     this.materialSampleExtensionValueValidator = materialSampleExtensionValueValidator;
     this.restrictionExtensionValueValidator = restrictionExtensionValueValidator;
+    this.controlledTermValueValidator = controlledTermValueValidator;
     this.identifierTypeValueValidator = identifierTypeValueValidator;
   }
 
@@ -192,7 +197,11 @@ public class MaterialSampleService extends MessageProducingService<MaterialSampl
     applyBusinessRule(entity, materialSampleValidator);
     validateManagedAttribute(entity);
     validateExtensionValues(entity);
-    
+
+    if (entity.getDisposition() != null) {
+      controlledTermValueValidator.validate(
+        entity, CollectionVocabularyConfiguration.DISPOSITION_VOCAB_KEY, entity.getDisposition());
+    }
     identifierTypeValueValidator.validate(entity, entity.getIdentifiers());
   }
 
