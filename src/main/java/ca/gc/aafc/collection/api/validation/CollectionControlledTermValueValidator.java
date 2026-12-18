@@ -10,12 +10,13 @@ import ca.gc.aafc.collection.api.entities.CollectionControlledVocabularyItem;
 import ca.gc.aafc.dina.service.ControlledVocabularyItemService;
 import ca.gc.aafc.dina.service.ControlledVocabularyService;
 import ca.gc.aafc.dina.validation.ControlledTermValueValidator;
+import jakarta.inject.Named;
 
 @Component
 public class CollectionControlledTermValueValidator extends ControlledTermValueValidator<CollectionControlledVocabulary, CollectionControlledVocabularyItem> {
 
   public CollectionControlledTermValueValidator(
-    MessageSource messageSource,
+    @Named("validationMessageSource") MessageSource messageSource,
     ControlledVocabularyService<CollectionControlledVocabulary> vocabService,
     @NonNull ControlledVocabularyItemService<CollectionControlledVocabularyItem> vocabItemService) {
     super(messageSource, vocabService, vocabItemService);
