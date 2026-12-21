@@ -12,7 +12,7 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.0.9</version>
+    <version>4.1.4</version>
   </parent>
 
   <properties>
@@ -33,7 +33,7 @@
     <checkstyle.version>10.17.0</checkstyle.version>
     
     <asciidoctor-maven-plugin.version>2.1.0</asciidoctor-maven-plugin.version>
-    <dina-base-api.version>1.2</dina-base-api.version>
+    <dina-base-api.version>1.5</dina-base-api.version>
 
     <apache.commons.collections4.version>4.4</apache.commons.collections4.version>
     <geolatte-geojson-jackson3.version>2.0.1</geolatte-geojson-jackson3.version>
