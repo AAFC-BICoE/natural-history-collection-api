@@ -31,7 +31,7 @@ public class MaterialSampleTestFixture {
   public static final String NOT_PUBLICLY_RELEASABLE_REASON = "because it is not allowed";
   public static final String[] TAGS = new String[]{"0-Tag", "1-Tag"};
   public static final String MATERIAL_SAMPLE_STATE = "Damaged";
-  public static final String DISPOSITION = "In collection";
+  public static final String DISPOSITION = "in_collection";
   public static final LocalDate STATE_CHANGED_ON = LocalDate.now();
   public static final String STATE_CHANGE_REMARKS = "state change remarks";
   public static final String MATERIAL_SAMPLE_REMARKS = "This sample is damaged";

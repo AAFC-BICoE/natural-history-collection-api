@@ -220,4 +220,5 @@
   <include file="db/changelog/migrations/205-Add_disposition_to_material_sample.xml"/>
   <include file="db/changelog/migrations/206-Correct_vocab_class_project_role_and_type_status.xml"/>
   <include file="db/changelog/initial-data/11-Create_composed_of_association_type.xml"/>
+  <include file="db/changelog/initial-data/12-Create_disposition_controlled_vocabulary.xml"/>
 </databaseChangeLog>
